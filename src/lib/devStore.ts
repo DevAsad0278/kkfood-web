@@ -20,7 +20,14 @@ const IMG_SHAWARMA = "/images/shawarma.jpg";
 const IMG_MANDI = "/images/mandi.jpg";
 const IMG_DEAL = "/images/deal.jpg";
 
-export const devCategories: CategorySummary[] = [
+const globalForDevStore = globalThis as unknown as {
+  devCategories?: CategorySummary[];
+  devProducts?: ProductSummary[];
+  devOrders?: OrderSummary[];
+  devPromotions?: PromotionBanner[];
+};
+
+const initialCategories: CategorySummary[] = [
   { id: "cat-pizza", name: "Signature Pizza", sortOrder: 1, isActive: true, imageUrl: IMG_PIZZA },
   { id: "cat-special", name: "Special Edition", sortOrder: 2, isActive: true, imageUrl: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80" },
   { id: "cat-fried", name: "Fried Items", sortOrder: 3, isActive: true, imageUrl: IMG_FRIED },
@@ -31,7 +38,11 @@ export const devCategories: CategorySummary[] = [
   { id: "cat-midnight", name: "Mid Night Special", sortOrder: 8, isActive: true, imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" },
 ];
 
-export const devProducts: ProductSummary[] = [
+export const devCategories: CategorySummary[] =
+  globalForDevStore.devCategories ??
+  (globalForDevStore.devCategories = initialCategories);
+
+const initialProducts: ProductSummary[] = [
   // 1. Signature Pizza
   { id: "p-1", name: "K.K Special Pizza", price: 600, categoryId: "cat-pizza", availability: "available", isFeatured: true, imageUrl: IMG_PIZZA, variants: pizzaVariants(600, 1200, 1600, 2350) },
   { id: "p-2", name: "Nawabi Pizza", price: 650, categoryId: "cat-pizza", availability: "available", isFeatured: false, imageUrl: IMG_PIZZA, variants: pizzaVariants(650, 1200, 1700, 2500) },
@@ -118,7 +129,11 @@ export const devProducts: ProductSummary[] = [
   { id: "p-69", name: "Midnight 19: 2 Large Pizza + 20 Wings + 2 × 1.5 Ltr", price: 4350, categoryId: "cat-midnight", availability: "available", isFeatured: true, imageUrl: IMG_DEAL },
 ];
 
-export const devOrders: OrderSummary[] = [
+export const devProducts: ProductSummary[] =
+  globalForDevStore.devProducts ??
+  (globalForDevStore.devProducts = initialProducts);
+
+const initialOrders: OrderSummary[] = [
   {
     id: "kkfood001",
     orderNumber: "kkfood001",
@@ -142,7 +157,10 @@ export const devOrders: OrderSummary[] = [
   },
 ];
 
-export const devPromotions: PromotionBanner[] = [
+export const devOrders: OrderSummary[] =
+  globalForDevStore.devOrders ?? (globalForDevStore.devOrders = initialOrders);
+
+const initialPromotions: PromotionBanner[] = [
   {
     id: "promo-1",
     title: "K.K Fast Food Deals",
@@ -152,3 +170,7 @@ export const devPromotions: PromotionBanner[] = [
     isActive: true,
   },
 ];
+
+export const devPromotions: PromotionBanner[] =
+  globalForDevStore.devPromotions ??
+  (globalForDevStore.devPromotions = initialPromotions);

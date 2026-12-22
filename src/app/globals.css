@@ -18,4 +18,28 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .animate-pizza-spin {
+    animation: pizzaSpin 24s linear infinite;
+  }
+  .animate-pizza-float {
+    animation: pizzaFloat 4s ease-in-out infinite;
+  }
+}
+
+@keyframes pizzaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pizzaFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }

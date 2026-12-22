@@ -26,6 +26,7 @@ export default function CrmOrdersPage() {
   const { data: orders = [], isLoading } = useQuery<OrderSummary[]>({
     queryKey: ["orders"],
     queryFn: () => fetch("/api/orders").then((r) => r.json()),
+    refetchInterval: 3000,
   });
 
   const safeOrders = Array.isArray(orders) ? orders : [];

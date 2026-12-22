@@ -89,9 +89,11 @@ export default function HomePage() {
         <div className="bg-gradient-to-b from-[#C81E1E] via-[#D63B27] to-[#FFF8F2] px-4 pb-2 pt-3 text-white md:rounded-b-3xl md:px-6">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2">
-              <span className="text-xl" role="img" aria-label="burger">
-                🍔
-              </span>
+              <img
+                src="/KK Fast Food Pizza Café Logo.png"
+                alt="K.K Fast Food"
+                className="h-9 w-9 rounded-full bg-white object-contain p-0.5 shadow-sm"
+              />
               <span className="text-lg font-extrabold italic tracking-tight">
                 <span className="text-white">K.K</span>{" "}
                 <span className="text-[#FACC15]">FAST FOOD</span>
@@ -196,11 +198,13 @@ export default function HomePage() {
                 )}
               </div>
             </div>
-            <img
-              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80"
-              alt="Delicious Burger"
-              className="absolute -bottom-2 -right-3 h-36 w-40 rounded-xl object-cover opacity-90 sm:h-44 sm:w-52"
-            />
+            <div className="animate-pizza-float pointer-events-none absolute -bottom-6 -right-6 h-40 w-40 sm:-bottom-8 sm:-right-4 sm:h-52 sm:w-52">
+              <img
+                src="/images/pizza.jpg"
+                alt="Hot Fresh Pizza"
+                className="animate-pizza-spin h-full w-full rounded-full object-cover shadow-2xl ring-4 ring-white/20"
+              />
+            </div>
           </div>
 
           <div className="mt-3 flex justify-center gap-1.5">

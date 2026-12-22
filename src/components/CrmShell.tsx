@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -38,6 +38,12 @@ export function CrmShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  useEffect(() => {
+    if (typeof window !== "undefined" && !localStorage.getItem("kk_crm_auth")) {
+      router.replace("/crm/login");
+    }
+  }, [router]);
+
   return (
     <div className="flex min-h-screen bg-brand-background text-brand-text">
       {sidebarOpen && (
@@ -54,9 +60,11 @@ export function CrmShell({ children }: { children: React.ReactNode }) {
       >
         <div className="flex h-16 items-center justify-between border-b border-brand-border px-4">
           <Link href="/crm/dashboard" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-primary font-extrabold text-white">
-              FF
-            </div>
+            <img
+              src="/KK Fast Food Pizza Café Logo.png"
+              alt="K.K Fast Food"
+              className="h-8 w-8 rounded-lg object-contain"
+            />
             <div>
               <span className="text-sm font-extrabold tracking-tight text-brand-text">
                 FAST FOOD
@@ -99,7 +107,10 @@ export function CrmShell({ children }: { children: React.ReactNode }) {
         <div className="border-t border-brand-border p-3">
           <button
             type="button"
-            onClick={() => router.push("/crm/login")}
+            onClick={() => {
+              localStorage.removeItem("kk_crm_auth");
+              router.push("/crm/login");
+            }}
             className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
           >
             <LogOut className="h-4 w-4" />
@@ -119,9 +130,8 @@ export function CrmShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="text-sm font-semibold text-brand-muted">
-              Branch:{" "}
-              <strong className="text-brand-text">Gulberg III, Lahore</strong>
+            <span className="text-sm font-bold text-brand-text">
+              K.K Fast Food &amp; Restaurant
             </span>
           </div>
 

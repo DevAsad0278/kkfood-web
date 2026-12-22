@@ -30,9 +30,11 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-30 bg-gradient-to-r from-[#C81E1E] to-[#D63B27] text-white shadow-sm">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
             <Link href="/" className="flex items-center gap-2">
-              <span className="text-xl" role="img" aria-label="burger">
-                🍔
-              </span>
+              <img
+                src="/KK Fast Food Pizza Café Logo.png"
+                alt="K.K Fast Food"
+                className="h-8 w-8 rounded-full bg-white object-contain p-0.5 shadow-sm"
+              />
               <span className="text-lg font-extrabold italic tracking-tight">
                 <span className="text-white">K.K</span>{" "}
                 <span className="text-[#FACC15]">FAST FOOD</span>
